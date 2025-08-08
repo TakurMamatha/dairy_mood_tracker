@@ -1,0 +1,18 @@
+<!-- templates/new_entry.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2>New Diary Entry</h2>
+<form method="POST">
+    <label>Mood:
+        <select name="mood" required>
+            <option value="happy">Happy</option>
+            <option value="sad">Sad</option>
+            <option value="anxious">Anxious</option>
+            <option value="angry">Angry</option>
+            <option value="tired">Tired</option>
+        </select>
+    </label><br><br>
+    <textarea name="content" rows="6" cols="40" placeholder="Write your thoughts..." required></textarea><br>
+    <button type="submit">Save</button>
+</form>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Mood Analytics</h2>
+
+  <div class="card p-4 shadow">
+    <canvas id="moodChart" width="400" height="200"></canvas>
+  </div>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  // Inject Python list values safely using Jinja2
+  const moodLabels = {{ moods | tojson }};
+  const moodCounts = {{ counts | tojson }};
+
+  const ctx = document.getElementById('moodChart').getContext('2d');
+  const moodChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: moodLabels,
+      datasets: [{
+        label: '# of Moods',
+        data: moodCounts,
+        backgroundColor: [
+          '#4CAF50', // green
+          '#F44336', // red
+          '#FF9800', // orange
+          '#2196F3', // blue
+          '#9C27B0', // purple
+          '#795548', // brown
+          '#607D8B'  // gray blue
+        ],
+        borderRadius: 5,
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          display: true,
+          position: 'top'
+        },
+        title: {
+          display: true,
+          text: 'Mood Frequency Chart'
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            precision: 0, // removes decimal values
+            stepSize: 1
+          }
+        }
+      }
+    }
+  });
+</script>
+{% endblock %}

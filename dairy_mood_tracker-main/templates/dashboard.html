@@ -1,0 +1,19 @@
+<!-- templates/dashboard.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2>Your Diary Entries</h2>
+{% if entries|length == 0 %}
+
+<p>No entries yet.</p>
+{% else %}
+<ul>
+    {% for entry in entries %}
+    <li>
+        <a href="{{ url_for('view_entry', entry_id=entry._id) }}">
+            [{{ entry.date.strftime('%Y-%m-%d %H:%M') }}] {{ entry.mood }} - {{ entry.content[:30] }}...
+        </a>
+    </li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}
